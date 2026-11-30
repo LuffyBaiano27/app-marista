@@ -911,7 +911,7 @@ export default function PerfilScreen() {
             <View style={[styles.versaoLinha, { borderBottomColor: tema.borda }]} />
             <Text style={[styles.tituloCreditos, { color: tema.textoSecundario }]}>DESENVOLVIDO POR</Text>
             <Text style={[styles.nomeCredito, { color: tema.textoPrincipal, fontWeight: '800' }]}>Aryane Andrade</Text>
-            <Text style={[styles.nomeCredito, { color: tema.textoPrincipal, fontWeight: '800' }]}>Larissa Alves</Text>
+            <Text style={[styles.nomeCredito, { color: tema.textoPrincipal, fontWeight: '800' }]}>Larissa Bonfim</Text>
             <Text style={[styles.nomeCredito, { color: tema.textoPrincipal, fontWeight: '900', marginTop: 4 }]}>João Marcelo ( LuffyBaiano )</Text>
             <View style={{ marginTop: 25, alignItems: 'center' }}>
               <Text style={[styles.versaoCreditosMenor, { color: tema.textoSecundario }]}>Salvador, BA - 2026</Text>
