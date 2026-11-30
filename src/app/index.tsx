@@ -41,7 +41,7 @@ export default function LoginScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { setPerfil, setPerfilReal, setUsuarioLogado, setModoTema, temaAtivo: tema } = useDemoProfile();
-  const bottomInset = Platform.OS === 'web' ? 0 : insets.bottom;
+  const bottomInset = Platform.OS === 'web' ? 0 : Math.max(insets.bottom, 12);
 
   // === ESTADOS ===
   const [alturaTeclado, setAlturaTeclado] = useState(0);
@@ -57,23 +57,45 @@ export default function LoginScreen() {
   }, []);
   const fecharFeedback = useCallback(() => setFeedback(prev => ({ ...prev, visivel: false })), []);
 
-  useFocusEffect(
-    useCallback(() => {
-      setErroMsg('');
-      setCarregando(false);
-    }, [])
-  );
-
   const isEscuro = tema.fundoBase !== '#FFFFFF' && tema.fundoBase !== '#F5F7FA';
   const alternarTema = () => setModoTema(isEscuro ? 'Claro' : 'Escuro');
 
   // === ANIMAÇÕES (ENTRADA + BOLHAS E ORBES FLUTUANTES) ===
-  const fadeLogo = useRef(new Animated.Value(0)).current;
-  const scaleLogo = useRef(new Animated.Value(0.82)).current;
-  const slideCard = useRef(new Animated.Value(40)).current;
-  const fadeCard = useRef(new Animated.Value(0)).current;
+  const fadeLogo = useRef(new Animated.Value(1)).current;
+  const scaleLogo = useRef(new Animated.Value(1)).current;
+  const slideCard = useRef(new Animated.Value(0)).current;
+  const fadeCard = useRef(new Animated.Value(1)).current;
   const orbPulse = useRef(new Animated.Value(0)).current;
   const bolhasAnim = useRef(BOLHAS_CONFIG.map(() => new Animated.Value(0))).current;
+
+  useFocusEffect(
+    useCallback(() => {
+      setErroMsg('');
+      setCarregando(false);
+
+      fadeLogo.setValue(0.2);
+      scaleLogo.setValue(0.92);
+      slideCard.setValue(24);
+      fadeCard.setValue(0.2);
+
+      const animEntrada = Animated.parallel([
+        Animated.timing(fadeLogo, { toValue: 1, duration: 350, useNativeDriver: false }),
+        Animated.spring(scaleLogo, { toValue: 1, friction: 6, tension: 85, useNativeDriver: false }),
+        Animated.timing(fadeCard, { toValue: 1, duration: 380, useNativeDriver: false }),
+        Animated.timing(slideCard, { toValue: 0, duration: 380, useNativeDriver: false }),
+      ]);
+
+      animEntrada.start();
+
+      return () => {
+        animEntrada.stop();
+        fadeLogo.setValue(1);
+        scaleLogo.setValue(1);
+        fadeCard.setValue(1);
+        slideCard.setValue(0);
+      };
+    }, [fadeLogo, scaleLogo, slideCard, fadeCard])
+  );
 
   useEffect(() => {
     const eventoMostrar = Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow';
@@ -91,22 +113,6 @@ export default function LoginScreen() {
   }, []);
 
   useEffect(() => {
-    fadeLogo.setValue(0);
-    scaleLogo.setValue(0.82);
-    slideCard.setValue(40);
-    fadeCard.setValue(0);
-
-    Animated.sequence([
-      Animated.parallel([
-        Animated.timing(fadeLogo, { toValue: 1, duration: 500, useNativeDriver: false }),
-        Animated.spring(scaleLogo, { toValue: 1, friction: 6, tension: 85, useNativeDriver: false }),
-      ]),
-      Animated.parallel([
-        Animated.timing(fadeCard, { toValue: 1, duration: 420, useNativeDriver: false }),
-        Animated.timing(slideCard, { toValue: 0, duration: 480, useNativeDriver: false }),
-      ]),
-    ]).start();
-
     const loopOrb = Animated.loop(
       Animated.sequence([
         Animated.timing(orbPulse, { toValue: 1, duration: 4200, easing: Easing.inOut(Easing.sin), useNativeDriver: false }),
@@ -132,7 +138,7 @@ export default function LoginScreen() {
       loopOrb.stop();
       loopsBolhas.forEach(l => l.stop());
     };
-  }, [fadeLogo, scaleLogo, slideCard, fadeCard, orbPulse, bolhasAnim]);
+  }, [orbPulse, bolhasAnim]);
 
   const orbFloatY = orbPulse.interpolate({ inputRange: [0, 1], outputRange: [0, 14] });
   const orbFloatYInv = orbPulse.interpolate({ inputRange: [0, 1], outputRange: [0, -14] });

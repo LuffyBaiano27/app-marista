@@ -145,15 +145,26 @@ export default function PerfilScreen() {
     await esperar(80);
     try {
       await signOut(auth);
-      setUsuarioLogado(null);
-      setPerfil('admin');
-      setPerfilReal('admin');
-      router.replace('/');
     } catch {
-      router.replace('/');
-    } finally {
-      setSaindo(false);
+      // segue para a tela de login mesmo se já estiver desconectado
     }
+    setUsuarioLogado(null);
+    setPerfil('admin');
+    setPerfilReal('admin');
+    if (Platform.OS === 'web' && typeof window !== 'undefined') {
+      router.replace('/');
+      setTimeout(() => {
+        if (window.location.pathname !== '/') {
+          window.location.replace('/');
+        }
+      }, 150);
+    } else {
+      if (router.canDismiss()) {
+        router.dismissAll();
+      }
+      router.replace('/');
+    }
+    setSaindo(false);
   };
 
   const handleSalvarDados = () => {
