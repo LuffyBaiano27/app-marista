@@ -141,21 +141,19 @@ export default function PerfilScreen() {
   const confirmarLogout = async () => {
     if (saindo) return;
     setSaindo(true);
+    setModalLogout(false);
+    await esperar(80);
     try {
       await signOut(auth);
+      setUsuarioLogado(null);
+      setPerfil('admin');
+      setPerfilReal('admin');
+      router.replace('/');
     } catch {
-      // segue para a tela de login mesmo se já estiver desconectado
+      router.replace('/');
+    } finally {
+      setSaindo(false);
     }
-    setModalLogout(false);
-    await esperar(60);
-    if (router.canDismiss()) {
-      router.dismissAll();
-    }
-    router.replace('/');
-    setUsuarioLogado(null);
-    setPerfil('admin');
-    setPerfilReal('admin');
-    setSaindo(false);
   };
 
   const handleSalvarDados = () => {

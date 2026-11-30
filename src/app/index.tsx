@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Keyboard, KeyboardAvoidingView, Platform, Animated, Easing, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { signInWithEmailAndPassword } from 'firebase/auth';
@@ -56,6 +56,13 @@ export default function LoginScreen() {
     setFeedback({ visivel: true, tipo, titulo, mensagem });
   }, []);
   const fecharFeedback = useCallback(() => setFeedback(prev => ({ ...prev, visivel: false })), []);
+
+  useFocusEffect(
+    useCallback(() => {
+      setErroMsg('');
+      setCarregando(false);
+    }, [])
+  );
 
   const isEscuro = tema.fundoBase !== '#FFFFFF' && tema.fundoBase !== '#F5F7FA';
   const alternarTema = () => setModoTema(isEscuro ? 'Claro' : 'Escuro');

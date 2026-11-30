@@ -23,7 +23,7 @@ export default function TabLayout() {
   const [autenticado, setAutenticado] = useState(Boolean(auth.currentUser));
   const [checagemConcluida, setChecagemConcluida] = useState(false);
   const isEscuro = tema.fundoBase !== '#FFFFFF';
-  const bottomInset = Platform.OS === 'web' ? 0 : Math.max(insets.bottom, 8);
+  const bottomInset = Platform.OS === 'web' ? 0 : Math.max(insets.bottom, 12);
   const corFundoBarra = isEscuro ? tema.fundoTopo : tema.fundoBase;
 
   useEffect(() => {
@@ -34,7 +34,11 @@ export default function TabLayout() {
     return unsubscribe;
   }, []);
 
-  if (checagemConcluida && !autenticado) {
+  if (!checagemConcluida) {
+    return <View style={{ flex: 1, backgroundColor: tema.fundoBase }} />;
+  }
+
+  if (!autenticado) {
     return <Redirect href="/" />;
   }
 
