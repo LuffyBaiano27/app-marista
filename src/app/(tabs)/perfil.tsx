@@ -139,33 +139,20 @@ export default function PerfilScreen() {
 
   // === AÇÕES DE CONTA, SESSÕES E COMUNICADOS ===
   const confirmarLogout = async () => {
-    if (saindo) return;
-    setSaindo(true);
-    setModalLogout(false);
-    await esperar(80);
-    try {
-      await signOut(auth);
-    } catch {
-      // segue para a tela de login mesmo se já estiver desconectado
-    }
-    setUsuarioLogado(null);
-    setPerfil('admin');
-    setPerfilReal('admin');
-    if (Platform.OS === 'web' && typeof window !== 'undefined') {
-      router.replace('/');
-      setTimeout(() => {
-        if (window.location.pathname !== '/') {
-          window.location.replace('/');
-        }
-      }, 150);
-    } else {
-      if (router.canDismiss()) {
-        router.dismissAll();
-      }
-      router.replace('/');
-    }
-    setSaindo(false);
-  };
+  if (saindo) return;
+  setSaindo(true);
+  setModalLogout(false);
+  try {
+    await signOut(auth);
+  } catch {
+    // segue para a tela de login mesmo se já estiver desconectado
+  }
+  setUsuarioLogado(null);
+  setPerfil('admin');
+  setPerfilReal('admin');
+  router.replace('/login' as any);
+  setSaindo(false);
+};
 
   const handleSalvarDados = () => {
     setModalDados(false);

@@ -38,9 +38,9 @@ export default function TabLayout() {
     return <View style={{ flex: 1, backgroundColor: tema.fundoBase }} />;
   }
 
-  if (!autenticado) {
-    return <Redirect href="/" />;
-  }
+ if (!autenticado) {
+  return <Redirect href={"/login" as any} />;
+}
 
   const ordemAbas = perfil === 'admin'
     ? ['index', 'usuarios', 'turmas', 'chamados', 'historico', 'avaliacoes', 'perfil'] as const

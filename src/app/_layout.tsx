@@ -8,7 +8,7 @@ export default function RootLayout() {
     <AuthProvider>
       <DemoProfileProvider>
         <Stack screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="index" />
+          <Stack.Screen name="login" />
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="notas" />
           <Stack.Screen name="chamada" />
